@@ -1,4 +1,4 @@
-# addgene-article-titles
+# addgene-mining
 
 Scripts for mining the Addgene plasmid JSON dump:
 

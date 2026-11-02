@@ -6,7 +6,7 @@ Usage: python3 fetch_titles.py articles.csv titles.csv [--addgene]
 import csv, json, os, re, sys, time, html, urllib.request, urllib.parse
 
 # Crossref asks clients to identify themselves; set CONTACT_EMAIL to join its "polite" pool
-UA = {"User-Agent": "addgene-titles/1.0" + (f" (mailto:{os.environ['CONTACT_EMAIL']})" if os.environ.get("CONTACT_EMAIL") else "")}
+UA = {"User-Agent": "addgene-mining/1.0" + (f" (mailto:{os.environ['CONTACT_EMAIL']})" if os.environ.get("CONTACT_EMAIL") else "")}
 
 def get(url, tries=4):
     for i in range(tries):
