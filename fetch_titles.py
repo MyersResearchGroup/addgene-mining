@@ -3,9 +3,10 @@ Optional --addgene: scrape Addgene's article page for entries with neither ID
 (these are usually unpublished deposits; the page title is like "X Lab ... plasmids").
 Usage: python3 fetch_titles.py articles.csv titles.csv [--addgene]
 """
-import csv, json, re, sys, time, html, urllib.request, urllib.parse
+import csv, json, os, re, sys, time, html, urllib.request, urllib.parse
 
-UA = {"User-Agent": "addgene-titles/1.0 (mailto:sophia2014cs@gmail.com)"}
+# Crossref asks clients to identify themselves; set CONTACT_EMAIL to join its "polite" pool
+UA = {"User-Agent": "addgene-titles/1.0" + (f" (mailto:{os.environ['CONTACT_EMAIL']})" if os.environ.get("CONTACT_EMAIL") else "")}
 
 def get(url, tries=4):
     for i in range(tries):
