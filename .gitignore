@@ -5,3 +5,4 @@
 *.fa
 *.log
 __pycache__/
+CLAUDE.local.md
