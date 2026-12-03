@@ -3,7 +3,7 @@
 Matching, in order: DOI (case-insensitive, URL/"doi:" prefix stripped) ->
 PubMed ID -> normalized title (lowercase, alphanumerics only).
 The external list is a CSV/TSV; columns are found by header name
-(doi; pmid / pubmed_id / pubmed; title). Any subset of the three is fine.
+(doi; pmid / pubmed_id / pubmed; title / article). Any subset of the three is fine.
 Usage: python3 intersect_articles.py titles.csv other_list.csv matches.csv
 """
 import csv, re, sys
@@ -43,7 +43,7 @@ if not other:
     sys.exit("empty list")
 c_doi = find_col(other[0], {"doi"})
 c_pmid = find_col(other[0], {"pmid", "pubmed_id", "pubmed", "pubmed id"})
-c_title = find_col(other[0], {"title", "article_title", "paper_title"})
+c_title = find_col(other[0], {"title", "article", "article_title", "paper_title"})
 print(f"columns used: doi={c_doi} pmid={c_pmid} title={c_title}")
 
 out_fields = list(other[0].keys()) + ["matched_by", "addgene_article_id", "addgene_title",
